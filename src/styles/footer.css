@@ -1,22 +1,28 @@
 .site-footer {
-  max-width: 1260px;
+  max-width: var(--container-max);
   margin: 0 auto;
-  padding: 32px 90px 24px;
+  padding: var(--space-7) var(--section-pad-x);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--space-2);
+  background: var(--color-inverse);
+  /* Paint the dark band edge to edge while content stays in the container */
+  box-shadow: 0 0 0 100vmax var(--color-inverse);
+  clip-path: inset(0 -100vmax);
 }
 
 .site-footer span {
-  font-size: 13px;
-  color: var(--low);
+  font: var(--type-label);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  color: var(--color-text-inverse);
 }
 
 @media screen and (max-width: 900px) {
   .site-footer {
-    padding: 24px 24px 16px;
+    padding: var(--space-6) var(--section-pad-x-mobile) var(--space-5);
     justify-content: center;
     text-align: center;
   }
