@@ -4,18 +4,32 @@ const nav = document.getElementById('navbar');
 const activePage = nav?.dataset.activePage;
 
 if (toggle && mobileMenu) {
-  toggle.addEventListener('click', () => {
-    const isOpen = mobileMenu.classList.toggle('open');
+  const setMenuOpen = (isOpen: boolean): void => {
+    mobileMenu.classList.toggle('open', isOpen);
     toggle.innerHTML = isOpen ? '&#10005;' : '&#9776;';
     toggle.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  toggle.addEventListener('click', () => {
+    setMenuOpen(!mobileMenu.classList.contains('open'));
   });
 
   mobileMenu.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.remove('open');
-      toggle.innerHTML = '&#9776;';
-      toggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  // The menu floats over the page, so also close it on outside click or Escape.
+  document.addEventListener('click', (event) => {
+    if (!mobileMenu.classList.contains('open')) return;
+    const target = event.target as Node;
+    if (!mobileMenu.contains(target) && !toggle.contains(target)) setMenuOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && mobileMenu.classList.contains('open')) {
+      setMenuOpen(false);
+      toggle.focus();
+    }
   });
 }
 

@@ -27,15 +27,15 @@ const links = [
     }
     <a href={resumeHref} target="_blank" rel="noopener" class="btn-outline">Resume</a>
   </div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="nav-mobile-menu" aria-expanded="false">&#9776;</button>
+  <div class="nav-mobile-menu" id="nav-mobile-menu">
+    {
+      links.map((link) => (
+        <a href={link.href} class:list={{ active: link.page === activePage }}>
+          {link.label}
+        </a>
+      ))
+    }
+    <a href={resumeHref} target="_blank" rel="noopener" class="btn-outline">Resume</a>
+  </div>
 </nav>
-<div class="nav-mobile-menu" id="nav-mobile-menu">
-  {
-    links.map((link) => (
-      <a href={link.href} class:list={{ active: link.page === activePage }}>
-        {link.label}
-      </a>
-    ))
-  }
-  <a href={resumeHref} target="_blank" rel="noopener" class="btn-outline" style="align-self:flex-start">Resume</a>
-</div>

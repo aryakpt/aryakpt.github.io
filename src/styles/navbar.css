@@ -1,81 +1,182 @@
 nav {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background-color: rgba(12, 12, 15, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-  padding: 18px var(--space-section);
+  z-index: var(--z-nav);
+  background-color: var(--color-bg);
+  border-bottom: var(--border);
+  padding: var(--space-4) var(--section-pad-x);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: padding 0.3s ease;
+  transition: padding var(--duration-slow) var(--ease-standard);
 }
 
 .nav-logo {
-  background: var(--accent);
-  border-radius: var(--radius-sm);
-  padding: 5px 9px;
-  font-weight: 800;
-  font-size: 15px;
-  color: var(--bg);
+  background: var(--color-primary);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-1) var(--space-3);
+  font: var(--type-button);
+  font-size: var(--text-base);
+  color: var(--color-text);
   text-decoration: none;
+  transform: rotate(calc(var(--tilt-lg) * -1));
   flex-shrink: 0;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.nav-logo:hover {
+  transform: rotate(var(--tilt-lg)) scale(1.05);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: var(--space-3);
 }
 
-.nav-links a {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--mid);
+.nav-links a:not(.btn-outline) {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid transparent;
+  font: var(--type-label);
+  font-size: var(--text-sm);
+  text-transform: uppercase;
+  color: var(--color-text);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
 }
 
-.nav-links a:hover,
+.nav-links a:not(.btn-outline):hover {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
 .nav-links a.active {
-  color: var(--hi);
+  border-color: var(--color-border);
+  background: var(--color-highlight);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-links .btn-outline {
+  margin-left: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-toggle {
   display: none;
-  background: none;
-  border: none;
-  color: var(--hi);
-  font-size: 22px;
+  background: var(--color-primary);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  color: var(--color-text);
+  font-size: var(--text-xl);
+  width: 44px;
+  height: 44px;
   cursor: pointer;
-  line-height: 1;
+  line-height: var(--leading-none);
 }
 
+.nav-toggle:active {
+  transform: var(--press-sm);
+  box-shadow: var(--shadow-none);
+}
+
+/* Floats over the page below the sticky nav, so content is never pushed down */
 .nav-mobile-menu {
   display: none;
+  position: absolute;
+  top: calc(100% + var(--space-3));
+  left: var(--section-pad-x-mobile);
+  right: var(--section-pad-x-mobile);
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
   flex-direction: column;
-  gap: 16px;
-  padding: 20px 24px;
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-surface);
+  border: var(--border);
+  box-shadow: var(--shadow-lg);
 }
 
-.nav-mobile-menu a {
-  font-size: 15px;
-  font-weight: 500;
-  color: var(--mid);
+.nav-mobile-menu a:not(.btn-outline) {
+  font: var(--type-button);
+  font-size: var(--text-base);
+  text-transform: uppercase;
+  color: var(--color-text);
   text-decoration: none;
+  padding: var(--space-2) 0;
+}
+
+.nav-mobile-menu a.active {
+  text-decoration: underline;
+  text-decoration-thickness: var(--border-width);
+  text-underline-offset: var(--space-1);
+}
+
+.nav-mobile-menu .btn-outline {
+  align-self: flex-start;
 }
 
 .nav-mobile-menu.open {
   display: flex;
+  transform-origin: top right;
+  animation: nav-menu-pop var(--duration-slow) var(--ease-bounce);
+}
+
+/* Links drop in one after another */
+.nav-mobile-menu.open > a {
+  animation: nav-menu-item-in var(--duration-base) var(--ease-standard) both;
+}
+
+.nav-mobile-menu.open > a:nth-child(2) { animation-delay: 0.04s; }
+.nav-mobile-menu.open > a:nth-child(3) { animation-delay: 0.08s; }
+.nav-mobile-menu.open > a:nth-child(4) { animation-delay: 0.12s; }
+.nav-mobile-menu.open > a:nth-child(5) { animation-delay: 0.16s; }
+.nav-mobile-menu.open > a:nth-child(6) { animation-delay: 0.2s; }
+
+@keyframes nav-menu-pop {
+  from {
+    opacity: 0;
+    transform: translate(0, -12px) rotate(-3deg) scale(0.92);
+    box-shadow: var(--shadow-none);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    box-shadow: var(--shadow-lg);
+  }
+}
+
+@keyframes nav-menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-mobile-menu.open,
+  .nav-mobile-menu.open > a {
+    animation: none;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .nav-mobile-menu.open {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 900px) {
   nav {
-    padding: var(--space-md) var(--space-section-mob);
+    padding: var(--space-4) var(--section-pad-x-mobile);
   }
 
   .nav-links {
