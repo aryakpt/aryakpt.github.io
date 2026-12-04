@@ -1,14 +1,15 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import SkillChip from '../components/SkillChip.astro';
-import projectsData from '../data/projects.json';
 import { pickRandom } from '../utils/pickRandom';
 import { getBlogPosts } from '../utils/getBlogPosts';
-import type { Project } from '../types';
+import { projects } from '../data/projects';
+import aryaPhoto from '../assets/images/arya.png';
 
 import '../styles/base.css';
 import '../styles/navbar.css';
@@ -35,7 +36,7 @@ const skills = [
   'HTML/CSS',
 ];
 
-const selectedProjects = pickRandom(projectsData as Project[], Math.random() < 0.5 ? 4 : 5);
+const selectedProjects = pickRandom(projects, Math.random() < 0.5 ? 4 : 5);
 const selectedBlogs = pickRandom(await getBlogPosts(), 3);
 const resumeHref =
   'https://docs.google.com/document/d/1cpi7Gid61lW3T3jTxbhPf_bfajchCAo8/edit?usp=sharing&ouid=103277840525621454634&rtpof=true&sd=true';
@@ -71,7 +72,15 @@ const resumeHref =
         </div>
       </div>
       <div class="hero-avatar">
-        <img src="/assets/images/arya.png" alt="Arya Krisna Putra" />
+        <Image
+          src={aryaPhoto}
+          alt="Arya Krisna Putra"
+          width={720}
+          widths={[220, 360, 440, 720]}
+          sizes="(max-width: 900px) 220px, 360px"
+          loading="eager"
+          fetchpriority="high"
+        />
       </div>
     </div>
   </section>

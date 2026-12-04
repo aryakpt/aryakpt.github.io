@@ -1,10 +1,14 @@
+import type { ImageMetadata } from 'astro';
+import type { ProjectStatus } from './data/projects';
+
 export interface Project {
   tag: string;
   title: string;
-  image: string | null;
+  /** Optimized by Astro at build time (see src/data/projects.ts). */
+  image: ImageMetadata | null;
   description: string;
   techs: string[];
-  status: 'Professional' | 'Personal' | 'Academic' | 'In Progress' | string;
+  status: ProjectStatus;
   website?: string;
   github?: string;
 }
