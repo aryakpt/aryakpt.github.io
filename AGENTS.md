@@ -20,7 +20,7 @@ This is a personal portfolio site built with Astro and TypeScript. The source fi
 - Avoid unnecessary dependencies, build tooling, or framework migration.
 - Use clear names for files, functions, variables, and CSS classes.
 - Add comments only when they explain non-obvious behavior.
-- Keep public image paths and asset references consistent with `public/assets/`.
+- Put images in `src/assets/images/` and render them with `<Image>` from `astro:assets` (optimized at build time). Keep `public/assets/` for files that need a fixed URL, such as the favicon.
 
 ## Workflow
 
@@ -34,7 +34,7 @@ This is a personal portfolio site built with Astro and TypeScript. The source fi
 - Pages should work on mobile and desktop.
 - Text should not overflow, overlap, or become unreadable.
 - Interactive elements should have obvious hover/focus states.
-- Data files in `src/data/` should remain valid JSON.
+- Data in `src/data/` is typed TypeScript; keep it type-checked (`npm run check`) and use the `PROJECT_STATUS` constants for project statuses.
 - Avoid broken links, broken image paths, unused code, and console errors.
 
 ## Commands

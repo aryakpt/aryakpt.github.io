@@ -7,17 +7,20 @@ Personal portfolio website for Arya Krisna Putra, built with Astro and TypeScrip
 - Astro for static site generation
 - TypeScript for client-side behavior and typed data models
 - Plain CSS for styling
-- JSON data files for projects and blog posts
+- Typed project data and Markdown blog posts
+- Images optimized at build time (WebP, responsive sizes) with `astro:assets`
 
 ## Project Structure
 
 ```text
 .
 ├── public/
-│   └── assets/          # Static images and favicon served from /assets
+│   └── assets/          # Files served as-is (favicon)
 ├── src/
+│   ├── assets/images/   # Images optimized by Astro at build time
 │   ├── components/      # Reusable Astro UI components
-│   ├── data/            # Project and blog JSON data
+│   ├── content/blog/    # Blog posts (Markdown)
+│   ├── data/            # Typed project data
 │   ├── layouts/         # Shared page layout
 │   ├── pages/           # Astro routes
 │   ├── scripts/         # Browser-side TypeScript
@@ -58,7 +61,7 @@ The production build is generated in `dist/`.
 
 ## Content Updates
 
-- Add or edit projects in `src/data/projects.json`.
-- Add or edit blog posts in `src/data/blogs.json`.
-- Place production static assets in `public/assets/`.
+- Add or edit projects in `src/data/projects.ts` (statuses live in `PROJECT_STATUS` at the top; `image` is a file name inside `src/assets/images/`).
+- Add or edit blog posts as Markdown files in `src/content/blog/` (frontmatter schema in `src/content/config.ts`).
+- Put images in `src/assets/images/` and render them with `<Image>` from `astro:assets` so they get optimized. Use `public/assets/` only for files that must keep a fixed URL (such as the favicon).
 - Keep reusable UI in `src/components/` and browser-only behavior in `src/scripts/`.
