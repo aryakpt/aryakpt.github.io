@@ -8,15 +8,3 @@ export interface Project {
   website?: string;
   github?: string;
 }
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: 'Artificial Intelligence' | 'Engineering' | 'Tutorial' | string;
-  created_at?: string;
-  updated_at?: string;
-  date?: string;
-  externalUrl?: string;
-  content?: string;
-}
