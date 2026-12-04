@@ -163,6 +163,66 @@
   border-radius: var(--radius-sm);
 }
 
+/* Code block (Markdown fenced code, highlighted by Shiki) */
+.blog-detail-content pre {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.blog-detail-content pre code {
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Links, quotes, images, dividers */
+.blog-detail-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-detail-content a:hover,
+.blog-detail-content a:focus-visible {
+  opacity: 0.75;
+}
+
+.blog-detail-content blockquote {
+  margin: 0 0 var(--space-lg);
+  padding-left: var(--space-md);
+  border-left: 3px solid var(--accent);
+  color: var(--hi);
+}
+
+.blog-detail-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto var(--space-lg);
+  border-radius: var(--radius-md);
+}
+
+.blog-detail-content hr {
+  margin: var(--space-xl) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* Wide tables scroll instead of overflowing on mobile */
+@media screen and (max-width: 600px) {
+  .blog-detail-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
 /* ======= Responsive ======= */
 @media screen and (max-width: 900px) {
   .blog-detail-page {
