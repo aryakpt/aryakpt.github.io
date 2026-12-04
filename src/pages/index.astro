@@ -6,9 +6,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import BlogCard from '../components/BlogCard.astro';
 import SkillChip from '../components/SkillChip.astro';
 import projectsData from '../data/projects.json';
-import blogsData from '../data/blogs.json';
 import { pickRandom } from '../utils/pickRandom';
-import type { BlogPost, Project } from '../types';
+import { getBlogPosts } from '../utils/getBlogPosts';
+import type { Project } from '../types';
 
 import '../styles/base.css';
 import '../styles/navbar.css';
@@ -36,7 +36,7 @@ const skills = [
 ];
 
 const selectedProjects = pickRandom(projectsData as Project[], Math.random() < 0.5 ? 4 : 5);
-const selectedBlogs = pickRandom(blogsData as BlogPost[], 3);
+const selectedBlogs = pickRandom(await getBlogPosts(), 3);
 const resumeHref =
   'https://docs.google.com/document/d/1cpi7Gid61lW3T3jTxbhPf_bfajchCAo8/edit?usp=sharing&ouid=103277840525621454634&rtpof=true&sd=true';
 ---
@@ -128,7 +128,7 @@ const resumeHref =
       <p class="section-label">BLOG</p>
       <h2 class="section-title">Writings &amp; Research Notes</h2>
       <p class="section-subtitle">Technical articles, research summaries, and engineering insights.</p>
-      <div class="blog-grid">{selectedBlogs.map((blog) => <BlogCard blog={blog} />)}</div>
+      <div class="blog-grid">{selectedBlogs.map((post) => <BlogCard post={post} />)}</div>
       <p class="blog-coming-soon">Articles coming soon - subscribe to get notified when new posts are published.</p>
       <div class="blog-cta">
         <a href="/blogs/" class="btn-outline">View all posts <span>-&gt;</span></a>

@@ -1,15 +1,16 @@
 ---
-import type { BlogPost } from '../types';
+import type { BlogEntry } from '../utils/getBlogPosts';
 import { formatDate } from '../utils/formatDate';
 
 interface Props {
-  blog: BlogPost;
+  post: BlogEntry;
 }
 
-const { blog } = Astro.props;
-const hasDetail = Boolean(blog.slug && blog.content);
-const href = hasDetail ? `/blogs/?post=${blog.slug}` : blog.externalUrl;
-const dateLabel = blog.created_at ? formatDate(blog.created_at) : blog.date ?? 'Coming Soon';
+const { post } = Astro.props;
+const blog = post.data;
+const hasDetail = post.body.trim().length > 0;
+const href = hasDetail ? `/blogs/?post=${post.slug}` : blog.externalUrl;
+const dateLabel = formatDate(blog.created_at);
 ---
 
 {
