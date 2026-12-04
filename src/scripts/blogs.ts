@@ -7,8 +7,11 @@ const emptyState = document.getElementById('blogs-empty');
 const comingSoonNote = document.getElementById('coming-soon-note');
 const slug = new URLSearchParams(window.location.search).get('post');
 
-function setDocumentTitle(title: string): void {
-  document.title = `${title} - Arya Krisna Putra`;
+const BLOG_TITLE = "Pet's Notes";
+
+/** Post pages read "<post title> ■ Pet's Notes"; the list page is just "Pet's Notes". */
+function setDocumentTitle(title?: string): void {
+  document.title = title ? `${title} ■ ${BLOG_TITLE}` : BLOG_TITLE;
 }
 
 if (slug) {
@@ -27,14 +30,14 @@ if (slug) {
 
   if (!found) {
     notFoundView?.removeAttribute('hidden');
-    setDocumentTitle('Post Not Found');
+    setDocumentTitle('Lost?');
   }
 } else {
   detailViews.forEach((view) => {
     view.hidden = true;
   });
   notFoundView?.setAttribute('hidden', '');
-  setDocumentTitle('Blog');
+  setDocumentTitle();
 }
 
 filterButtons.forEach((button) => {
@@ -42,8 +45,11 @@ filterButtons.forEach((button) => {
     const activeFilter = button.dataset.filter ?? 'all';
     let visibleCount = 0;
 
-    filterButtons.forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
 
     blogCards.forEach((card) => {
       const category = card.querySelector('.blog-card-cat')?.textContent;

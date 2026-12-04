@@ -16,6 +16,7 @@ This is a personal portfolio site built with Astro and TypeScript. The source fi
 - Use semantic HTML, accessible labels, keyboard-friendly interactions, and responsive CSS.
 - Prefer plain JavaScript and existing utilities in `src/utils/` before adding new patterns.
 - Keep CSS maintainable. Reuse existing class naming and stylesheet organization.
+- Style with the design tokens in `src/styles/tokens.css` (see `src/styles/README.md`): no raw colors, font sizes, or spacing; spacing stays on the 4px grid.
 - Avoid unnecessary dependencies, build tooling, or framework migration.
 - Use clear names for files, functions, variables, and CSS classes.
 - Add comments only when they explain non-obvious behavior.

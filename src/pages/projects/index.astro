@@ -10,13 +10,14 @@ import '../../styles/base.css';
 import '../../styles/navbar.css';
 import '../../styles/projectCard.css';
 import '../../styles/footer.css';
+import '../../styles/pageHeader.css';
 import '../../styles/projects.css';
 
 const projects = projectsData as Project[];
 const filters = ['all', 'Professional', 'Personal', 'Academic', 'In Progress'];
 ---
 
-<BaseLayout title="Projects - Arya Krisna Putra">
+<BaseLayout title="Pet's Projects">
   <Navbar activePage="projects" />
 
   <section class="page-header">
@@ -30,9 +31,9 @@ const filters = ['all', 'Professional', 'Personal', 'Academic', 'In Progress'];
     </div>
   </section>
 
-  <div class="projects-page-filter">
-    <div class="projects-page-filter-inner">
-      {filters.map((filter) => <button class:list={['filter-btn', { active: filter === 'all' }]} data-filter={filter}>{filter === 'all' ? 'All' : filter}</button>)}
+  <div class="page-filter">
+    <div class="page-filter-inner">
+      {filters.map((filter) => <button class:list={['filter-btn', { active: filter === 'all' }]} data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>{filter === 'all' ? 'All' : filter}</button>)}
     </div>
   </div>
 
@@ -41,7 +42,7 @@ const filters = ['all', 'Professional', 'Personal', 'Academic', 'In Progress'];
       <div class="projects-grid" id="projects-grid">
         {projects.map((project) => <ProjectCard project={project} />)}
       </div>
-      <p class="projects-empty" id="projects-empty" hidden>No projects found.</p>
+      <p class="page-empty" id="projects-empty" hidden>No projects found.</p>
     </div>
   </section>
 

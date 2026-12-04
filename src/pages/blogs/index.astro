@@ -10,6 +10,7 @@ import '../../styles/base.css';
 import '../../styles/navbar.css';
 import '../../styles/blogCard.css';
 import '../../styles/footer.css';
+import '../../styles/pageHeader.css';
 import '../../styles/blogs.css';
 import '../../styles/blogDetail.css';
 
@@ -20,7 +21,7 @@ const renderedPosts = await Promise.all(
 const filters = ['all', 'Artificial Intelligence', 'Engineering', 'Tutorial'];
 ---
 
-<BaseLayout title="Blog - Arya Krisna Putra">
+<BaseLayout title="Pet's Notes">
   <Navbar activePage="blogs" />
 
   <main id="blog-list-view">
@@ -35,9 +36,9 @@ const filters = ['all', 'Artificial Intelligence', 'Engineering', 'Tutorial'];
       </div>
     </section>
 
-    <div class="blogs-page-filter">
-      <div class="blogs-page-filter-inner">
-        {filters.map((filter) => <button class:list={['filter-btn', { active: filter === 'all' }]} data-filter={filter}>{filter === 'all' ? 'All' : filter}</button>)}
+    <div class="page-filter">
+      <div class="page-filter-inner">
+        {filters.map((filter) => <button class:list={['filter-btn', { active: filter === 'all' }]} data-filter={filter} aria-pressed={filter === 'all' ? 'true' : 'false'}>{filter === 'all' ? 'All' : filter}</button>)}
       </div>
     </div>
 
@@ -46,7 +47,7 @@ const filters = ['all', 'Artificial Intelligence', 'Engineering', 'Tutorial'];
         <div class="blogs-grid" id="blogs-grid">
           {posts.map((post) => <BlogCard post={post} />)}
         </div>
-        <p class="blogs-empty" id="blogs-empty" hidden>No posts found in this category.</p>
+        <p class="page-empty" id="blogs-empty" hidden>No posts found in this category.</p>
         <p class="blog-coming-soon" id="coming-soon-note">Articles coming soon - more posts will be published here.</p>
       </div>
     </section>
@@ -83,7 +84,7 @@ const filters = ['all', 'Artificial Intelligence', 'Engineering', 'Tutorial'];
         <a href="/blogs/" class="back-link"><span>&lt;-</span> Back to Blog</a>
       </div>
       <h1 class="blog-detail-title">Post not found</h1>
-      <p style="color: var(--mid); margin-top: 12px;">The article you're looking for doesn't exist or has been moved.</p>
+      <p class="blog-not-found-desc">The article you're looking for doesn't exist or has been moved.</p>
     </div>
   </section>
 

@@ -7,8 +7,11 @@ filterButtons.forEach((button) => {
     const activeFilter = button.dataset.filter ?? 'all';
     let visibleCount = 0;
 
-    filterButtons.forEach((item) => item.classList.remove('active'));
-    button.classList.add('active');
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle('active', isActive);
+      item.setAttribute('aria-pressed', String(isActive));
+    });
 
     projectCards.forEach((card) => {
       const isVisible = activeFilter === 'all' || card.dataset.status === activeFilter;

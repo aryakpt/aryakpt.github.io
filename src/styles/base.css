@@ -1,6 +1,10 @@
+@import './tokens.css';
+
 /* ======= Reset ======= */
 html {
   scroll-behavior: smooth;
+  /* Matches the footer so short pages don't show a paper strip below it */
+  background-color: var(--color-inverse);
 }
 
 * {
@@ -9,116 +13,110 @@ html {
   box-sizing: border-box;
 }
 
+/* Keep the `hidden` attribute working on elements styled with display: flex/grid */
+[hidden] {
+  display: none !important;
+}
+
 body {
-  background-color: #0c0c0f;
-  color: #f6f6f1;
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
   overflow-x: hidden;
 }
 
-/* ======= Design tokens ======= */
-:root {
-  /* Colors */
-  --bg: #0c0c0f;
-  --card: #15151b;
-  --card2: #1c1c24;
-  --border: #2a2a35;
-  --hi: #f6f6f1;
-  --mid: #a6a6b0;
-  --low: #71717c;
-  --accent: #c8f94a;
-
-  /* Spacing */
-  --space-xs:  4px;
-  --space-sm:  8px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 56px;
-  --space-3xl: 80px;
-  --space-section: 90px;
-  --space-section-mob: 24px;
-
-  /* Border radius */
-  --radius-sm:   8px;
-  --radius-md:  10px;
-  --radius-lg:  18px;
-  --radius-xl:  22px;
-  --radius-2xl: 28px;
-  --radius-full: 999px;
+::selection {
+  background: var(--color-primary);
+  color: var(--color-text);
 }
 
-/* ======= Utility ======= */
+:focus-visible {
+  outline: var(--border-width) dashed var(--color-border);
+  outline-offset: var(--space-1);
+}
+
+/* ======= Section typography ======= */
 .section-label {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  letter-spacing: 2.5px;
+  display: inline-block;
+  align-self: flex-start;
+  font: var(--type-label);
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
-  margin-bottom: 14px;
+  color: var(--color-text);
+  background: var(--color-primary);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-1) var(--space-3);
+  transform: rotate(calc(var(--tilt-sm) * -1));
+  margin-bottom: var(--space-5);
 }
 
 .section-title {
-  font-size: clamp(26px, 4vw, 36px);
-  font-weight: 800;
-  color: var(--hi);
-  line-height: 1.2;
-  margin-bottom: 10px;
+  font: var(--type-h2);
+  letter-spacing: var(--tracking-snug);
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: var(--space-3);
 }
 
 .section-subtitle {
-  font-size: clamp(15px, 2vw, 17px);
-  font-weight: 400;
-  color: var(--mid);
-  line-height: 1.6;
-  max-width: 600px;
+  font: var(--type-lead);
+  color: var(--color-text-muted);
+  max-width: var(--measure);
 }
 
 /* ======= Buttons ======= */
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 13px 22px;
-  border-radius: var(--radius-full);
-  border: none;
-  background: var(--accent);
-  color: var(--bg);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  text-decoration: none;
-  transition: opacity 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-primary:hover {
-  opacity: 0.85;
-  color: var(--bg);
-  text-decoration: none;
-}
-
+.btn-primary,
 .btn-outline {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 13px 22px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border);
-  background: transparent;
-  color: var(--hi);
-  font-size: 14px;
-  font-weight: 600;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  border: var(--border);
+  border-radius: var(--radius-none);
+  box-shadow: var(--shadow-md);
+  color: var(--color-text);
+  font: var(--type-button);
+  text-transform: uppercase;
   cursor: pointer;
   text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
   white-space: nowrap;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard),
+    background var(--duration-fast) var(--ease-standard);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+}
+
+.btn-outline {
+  background: var(--color-surface);
+}
+
+.btn-primary:hover,
+.btn-outline:hover {
+  transform: var(--lift);
+  box-shadow: var(--shadow-md-lift);
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .btn-outline:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  text-decoration: none;
+  background: var(--color-secondary);
+}
+
+.btn-primary:active,
+.btn-outline:active {
+  transform: var(--press-md);
+  box-shadow: var(--shadow-none);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-outline {
+    transition: none;
+  }
 }
