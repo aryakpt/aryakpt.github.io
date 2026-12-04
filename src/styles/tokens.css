@@ -1,0 +1,192 @@
+/* =====================================================================
+   Design tokens: the single source of truth for every visual value.
+   Usage guide: src/styles/README.md
+
+   Rules of thumb
+   - Component CSS uses tokens only: no raw hex, px font sizes, or ad-hoc spacing.
+   - Prefer semantic tokens (--color-text, --color-primary) for UI meaning;
+     use palette tokens (--color-pink) only for decorative color blocking.
+   ===================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. Color: palette (raw values, do not use for meaning)
+     ------------------------------------------------------------------ */
+  --color-ink: #111111;
+  --color-ink-soft: #2e2e2e;
+  --color-ink-muted: #555555;
+  --color-paper: #fff6e3;
+  --color-cream: #fff0c2;
+  --color-white: #ffffff;
+  --color-yellow: #ffd23f;
+  --color-pink: #ff8fc7;
+  --color-blue: #7fb2ff;
+  --color-lime: #b8f25c;
+  --color-orange: #ff8a3d;
+
+  /* ------------------------------------------------------------------
+     2. Color: semantic roles
+     ------------------------------------------------------------------ */
+  --color-bg: var(--color-paper);           /* page background */
+  --color-surface: var(--color-white);      /* cards, buttons, inputs */
+  --color-surface-alt: var(--color-cream);  /* hover fills, zebra rows */
+  --color-inverse: var(--color-ink);        /* dark blocks: footer, table head */
+
+  --color-text: var(--color-ink);           /* headings, primary text */
+  --color-text-muted: var(--color-ink-soft);/* body copy */
+  --color-text-subtle: var(--color-ink-muted); /* meta: dates, hints */
+  --color-text-inverse: var(--color-yellow);/* text on --color-inverse */
+
+  --color-border: var(--color-ink);
+  --color-shadow: var(--color-ink);
+  --color-grid-line: rgba(17, 17, 17, 0.07);
+
+  --color-primary: var(--color-yellow);     /* main CTA, labels, highlights */
+  --color-secondary: var(--color-pink);     /* hover fills, secondary blocks */
+  --color-tertiary: var(--color-blue);      /* section blocks, link hovers */
+  --color-highlight: var(--color-lime);     /* active nav, tags, inline code */
+
+  /* ------------------------------------------------------------------
+     3. Typography
+     ------------------------------------------------------------------ */
+  --font-sans: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  /* Static size scale (UI text, labels, meta). Even values only,
+     multiples of 4 wherever the step is not too coarse. */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 44px;
+
+  /* Fluid size scale (reading text and headings): even min/max values */
+  --text-body: var(--text-base);
+  --text-lead: clamp(16px, 1.5vw, 18px);
+  --text-h4: clamp(20px, 2vw, 24px);
+  --text-h3: clamp(24px, 2.8vw, 32px);
+  --text-h2: clamp(28px, 4.5vw, 44px);
+  --text-h1: clamp(32px, 5vw, 52px);
+  --text-display: clamp(40px, 7vw, 84px);
+
+  --leading-none: 1;
+  --leading-display: 0.95;
+  --leading-tight: 1.1;
+  --leading-snug: 1.25;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.65;
+  --leading-loose: 1.8;
+
+  --tracking-tighter: -0.04em;
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.02em;
+  --tracking-wide: 1px;
+  --tracking-wider: 2px;
+
+  /* Type presets for the `font` shorthand: `font: var(--type-label);`
+     Set text-transform / letter-spacing separately when needed. */
+  --type-display: var(--weight-bold) var(--text-display) / var(--leading-display) var(--font-sans);
+  --type-h1: var(--weight-bold) var(--text-h1) / var(--leading-tight) var(--font-sans);
+  --type-h2: var(--weight-bold) var(--text-h2) / var(--leading-tight) var(--font-sans);
+  --type-h3: var(--weight-bold) var(--text-h3) / var(--leading-snug) var(--font-sans);
+  --type-h4: var(--weight-bold) var(--text-h4) / var(--leading-snug) var(--font-sans);
+  --type-title: var(--weight-bold) var(--text-lg) / var(--leading-snug) var(--font-sans);
+  --type-lead: var(--weight-medium) var(--text-lead) / var(--leading-relaxed) var(--font-sans);
+  --type-body: var(--weight-regular) var(--text-body) / var(--leading-relaxed) var(--font-sans);
+  --type-prose: var(--weight-regular) var(--text-lead) / var(--leading-loose) var(--font-sans);
+  --type-small: var(--weight-regular) var(--text-sm) / var(--leading-normal) var(--font-sans);
+  --type-button: var(--weight-bold) var(--text-sm) / var(--leading-normal) var(--font-mono);
+  --type-label: var(--weight-bold) var(--text-xs) / var(--leading-normal) var(--font-mono);
+  --type-label-sm: var(--weight-bold) var(--text-xs) / var(--leading-normal) var(--font-mono);
+
+  /* ------------------------------------------------------------------
+     4. Spacing: strict 4px grid; the suffix is the multiple of 4px
+        (--space-3 = 12px). Use these for padding, margin and gap.
+     ------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-18: 72px;
+  --space-20: 80px;
+  --space-22: 88px;
+
+  /* ------------------------------------------------------------------
+     5. Layout
+     Breakpoints (CSS variables cannot be used inside @media, so keep
+     these values in sync by hand): sm 600px, md 900px, lg 1200px.
+     ------------------------------------------------------------------ */
+  --container-max: 1260px;
+  --container-prose: 760px;
+  --measure: 600px;          /* comfortable line length for paragraphs */
+  --measure-wide: 820px;
+
+  --section-pad-x: var(--space-22);
+  --section-pad-x-mobile: var(--space-6);
+  --section-pad-y: var(--space-20);
+  --section-pad-y-mobile: var(--space-14);
+
+  /* ------------------------------------------------------------------
+     6. Borders, radius, shadows
+     ------------------------------------------------------------------ */
+  --border-width: 3px;
+  --border-width-thin: 2px;
+  --border: var(--border-width) solid var(--color-border);
+  --border-thin: var(--border-width-thin) solid var(--color-border);
+  --border-dashed: var(--border-width) dashed var(--color-border);
+
+  --radius-none: 0;   /* the brutalist default: square corners */
+  --radius-full: 999px;
+
+  /* Hard, blur-free offset shadows */
+  --shadow-none: 0 0 0 var(--color-shadow);
+  --shadow-xs: 2px 2px 0 var(--color-shadow);
+  --shadow-sm: 3px 3px 0 var(--color-shadow);
+  --shadow-sm-lift: 5px 5px 0 var(--color-shadow);
+  --shadow-md: 6px 6px 0 var(--color-shadow);
+  --shadow-md-lift: 8px 8px 0 var(--color-shadow);
+  --shadow-lg: 10px 10px 0 var(--color-shadow);
+  --shadow-xl: 14px 14px 0 var(--color-shadow);
+
+  /* Interaction offsets that pair with the shadows above */
+  --lift: translate(-2px, -2px);
+  --lift-lg: translate(-3px, -3px);
+  --press-sm: translate(3px, 3px);
+  --press-md: translate(6px, 6px);
+
+  /* ------------------------------------------------------------------
+     7. Tilt (the "anti-design" sticker rotation)
+     ------------------------------------------------------------------ */
+  --tilt-xs: 1deg;
+  --tilt-sm: 1.5deg;
+  --tilt-md: 2.5deg;
+  --tilt-lg: 4deg;
+
+  /* ------------------------------------------------------------------
+     8. Motion
+     ------------------------------------------------------------------ */
+  --duration-fast: 0.12s;
+  --duration-base: 0.24s;
+  --duration-slow: 0.3s;
+  --ease-standard: ease;
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ------------------------------------------------------------------
+     9. Layers
+     ------------------------------------------------------------------ */
+  --z-nav: 100;
+}
